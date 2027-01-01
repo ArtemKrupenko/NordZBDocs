@@ -1,0 +1,48 @@
+/* Nord documentation navigation – visual language shared with the official website. */
+.nord-resources {
+  width: 100%; max-width: 820px; margin: 0 auto 18px; padding: 12px 14px 15px;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 26px; box-shadow: 0 6px 0 var(--ink);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.nord-resource-links { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 8px; list-style: none; padding: 0; margin: 0; }
+.nord-resource-links li, .nord-language-options li { margin: 0; }
+.nord-nav-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 12px;
+  border: 2px solid var(--ink); border-radius: 26px; box-shadow: 0 3px 0 var(--ink);
+  background: var(--paper); color: var(--ink); font-family: inherit; font-size: 13px;
+  font-weight: 800; line-height: 1.2; text-decoration: none; text-align: center;
+  transition: transform .12s, box-shadow .12s, background-color .12s; cursor: pointer; overflow-wrap: anywhere;
+}
+.nord-nav-button:hover { background: white; color: var(--ink); }
+.nord-nav-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.nord-nav-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nord-nav-button.nord-primary, .nord-language-option[aria-current="page"] { color: white; background: var(--accent); }
+.nord-nav-button.nord-primary:hover { background: #a73e2e; color: white; }
+.nord-language-picker { position: relative; flex-shrink: 0; }
+.nord-language-trigger { gap: 8px; min-width: 66px; padding-inline: 10px; list-style: none; }
+.nord-language-trigger::-webkit-details-marker { display:none; }
+.nord-language-trigger::marker { content:""; }
+.nord-language-chevron { width: 14px; height: 14px; display: grid; place-items: center; transition: transform .2s; }
+.nord-language-chevron::before { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+.nord-language-picker[open] .nord-language-chevron { transform:rotate(180deg); }
+.nord-language-panel { position:absolute; right:0; top:calc(100% + 12px); z-index:10; width:min(310px,calc(100vw - 64px)); max-height:min(25rem,60vh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; border:1px solid #d9caaa; border-radius:22px; background:var(--paper); box-shadow:0 6px 18px rgb(32 35 35 / 12%); }
+.nord-language-search-bar { position:sticky; top:0; z-index:1; padding:15px 16px 10px; background:var(--paper); }
+.nord-language-search-bar[hidden] { display:none; }
+.nord-language-search { width:100%; min-height:44px; margin:0; border:2px solid var(--ink); border-radius:24px; background:white; padding:0 15px; color:var(--ink); font:inherit; font-size:14px; }
+.nord-language-search:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px #b9473524; }
+.nord-language-options { display:grid; gap:11px; margin:0; padding:14px 16px 19px; list-style:none; }
+.nord-language-search-bar:not([hidden]) + .nord-language-options { padding-top:3px; }
+.nord-language-options li[hidden] { display:none; }
+.nord-language-option { width:100%; min-height:45px; display:grid; grid-template-columns:36px minmax(0,1fr) 21px; gap:8px; align-items:center; padding:6px 9px; text-align:start; background:white; font-size:14px; border-radius:24px; }
+.nord-language-option img, .nord-language-trigger img { width:36px; height:24px; object-fit:contain; }
+.nord-language-option[aria-current="page"] img { filter:brightness(0) invert(1); }
+.nord-language-check { display:grid; place-items:center; width:21px; height:21px; border:1px solid var(--ink); border-radius:50%; }
+.nord-language-option[aria-current="page"] .nord-language-check { border-color:white; background:white; }
+.nord-language-option[aria-current="page"] .nord-language-check::before { content:""; width:8px; height:5px; border:solid var(--ink); border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg); }
+.nord-language-fallback { display:block; font-size:11px; font-weight:400; color:var(--secondary); margin-top:2px; }
+.nord-language-empty { margin:12px 16px; font-size:14px; }
+.nord-language-empty[hidden] { display:none; }
+@media (min-width:768px) { .nord-resources { padding:14px 18px 17px; } }
+@media (max-width:480px) { .nord-resources { padding:10px 11px 14px; gap:7px; border-radius:26px; } .nord-resource-links { gap:10px 6px; } .nord-nav-button { min-height:34px; padding:5px 9px; font-size:12px; } .nord-language-trigger { min-width:62px; } .nord-language-option { min-height:45px; font-size:14px; } }
+@media (prefers-reduced-motion:reduce) { .nord-nav-button, .nord-language-chevron { transition:none; } }
+@media print { .nord-resources { display:none; } }
